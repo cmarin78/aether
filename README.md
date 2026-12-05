@@ -72,6 +72,7 @@ Aether follows a three-tier runtime and verification model:
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, real `wl_keyboard` / `wl_pointer`, dynamic workspaces, live IPC event subscriptions, and multi-output geometry | Implemented (private tree) — sealed binaries on the 0.4.0 release |
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, VT switching, and signed Arch `PKGBUILD` | Implemented (private tree) — sealed binaries on the 0.5.0 release |
 | **M5 — Visual Polish & Session** | Typed dark appearance, GPU Dual Kawase blur with SHM fallback, and the decoupled `aether-session` / `aether-greeter` | Implemented (private tree) — sealed binaries on the 0.6.0 release |
+| **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Planned |
 
 See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract and [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract.
 

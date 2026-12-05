@@ -32,3 +32,8 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Add a cohesive dark default aesthetic (`[appearance]` typed config): deep dark surfaces, subtle inactive borders, crisp focused accents, and rounded corners.
 - Implement GPU-accelerated Dual Kawase background blur (`GBM` + `EGL/GLES2` or Vulkan) with automatic fallback to solid/alpha dark rendering when 3D acceleration is unavailable, preserving the `< 2 ms` CPU frame budget.
 - Ship optional, swappable companion session components decoupled from the compositor binary: `aether-session` (lightweight session supervisor for environment sync, portals, autostart, and clean logout/lock) and `aether-greeter` (optional cohesive login greeter compatible with `greetd`, replaceable by `sddm`, `ly`, or custom scripts).
+
+### Milestone 6 — Desktop Shell Protocols & Daily-Driver UX
+- Implement `zwlr_layer_shell_v1` (background, bottom, top, and overlay layers with exclusive zones adjusting the strip's usable viewport), `zxdg_decoration_manager_v1` (server-side decorations by default), real clipboard transfer via `wl_data_device`, and `ext-session-lock-v1`.
+- Ship optional, swappable companion shell tools sharing Aether's dark + GPU blur aesthetic: `aether-bar` (layer-shell status bar driven by `aetherctl subscribe`), `aether-launcher` (overlay `.desktop` application launcher), and `aether-lock` (session lock client wired into `aether-session`).
+- Validate full daily-driver workflows inside the GPU-accelerated Arch Linux VM with live screenshots and updated Arch `PKGBUILD` (`0.7.0`).
