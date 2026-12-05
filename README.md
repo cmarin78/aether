@@ -1,0 +1,81 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Aether — Sovereign 240 Hz Wayland Scrollable & Tiling Compositor" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/logo.jpg" alt="Aether Logo" width="120" />
+</p>
+
+<h1 align="center">Aether</h1>
+
+<p align="center">
+  <strong>Sovereign, high-refresh-rate (60–240 Hz) Wayland scrollable &amp; tiling compositor for Arch Linux.</strong>
+</p>
+
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
+  <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
+  <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%200-0F172A?style=flat-square" />
+</p>
+
+---
+
+> **Repository Scope**
+> This public repository distributes **official documentation, architectural specifications, and cryptographically signed & sealed release binaries**. The core implementation and source tree are not yet public and are intentionally excluded from this repository.
+
+## Why Aether?
+
+Aether is built from the ground up as a real Wayland compositor — not a terminal wrapper — designed for deterministic frame pacing on high-refresh-rate displays without garbage-collector pauses or heavy runtime layers.
+
+| Principle | Guarantee |
+|---|---|
+| **Real Wayland Compositor** | Runs native Linux GUI and terminal clients (Ghostty, Kitty, Firefox, Chromium, VS Code) at full native GPU refresh rates. |
+| **Zero-GC Frame Pacing** | Ahead-of-time native compilation with deterministic arena memory and no runtime GC pauses in the render loop. |
+| **Strict `< 2 ms` CPU Budget** | Layout, spring-damper physics, and damage tracking stay within a 2 ms CPU budget to keep 144–240 Hz outputs tear-free. |
+| **Protocol-First IPC** | Clean UNIX domain socket (`$XDG_RUNTIME_DIR/aether.sock`) with JSON request and event streams for `aetherctl`, bars, and launchers. |
+| **Sealed Binary Integrity** | Official releases ship as cryptographically signed and sealed binaries for verifiable execution. |
+
+---
+
+## Core Architecture
+
+Aether enforces a strict hexagonal boundary between compositor policy and OS/hardware interfaces:
+
+| Layer | Responsibility |
+|---|---|
+| **Compositor Core (Domain)** | Scrollable horizontal column strip + optional BSP split layout engine, spring-damper camera & resize physics, workspace/output state machine, keybind & window-rule engine, typed configuration, and JSON IPC server (`aetherctl`). |
+| **Wayland Protocol Codec** | Core Wayland wire framing (`wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_wm_base` / `xdg_toplevel`, `wl_seat`, `wl_output`) over `AF_UNIX` sockets with `SCM_RIGHTS` file-descriptor passing. |
+| **Hardware / OS Boundary** | Minimal native FFI layer covering `DRM/KMS` atomic modesetting, `GBM` + `EGL/GLES2` (or Vulkan) compositing, `libinput`, `xkbcommon`, `libseat` / `systemd-logind`, and `mmap` shared-memory pools. |
+
+Read the full breakdown in [docs/architecture.md](docs/architecture.md).
+
+---
+
+## Execution Modes
+
+Aether follows a three-tier runtime and verification model:
+
+1. **Nested Mode (`aether --nested`)** — Runs inside an existing Wayland/X11 session, exposing an isolated `WAYLAND_DISPLAY` for safe day-to-day testing.
+2. **Headless Mode (`aether --headless`)** — In-memory SHM/offscreen framebuffer for deterministic automated testing, synthetic input injection, and visual regression snapshots.
+3. **Bare-Metal Arch Linux** — Direct `DRM/KMS` atomic page-flip and VSync over `/dev/dri/card0` via `systemd-logind` or `seatd` (validated first under QEMU/KVM `virtio-gpu`).
+
+---
+
+## Roadmap
+
+| Milestone | Focus | Status |
+|---|---|---|
+| **M0 — Bootstrap & IPC** | `aetherctl` JSON IPC over `$XDG_RUNTIME_DIR/aether.sock` (`ping`, `version`) and headless layout engine tests | Implemented (private tree) — sealed binaries on the first release |
+| **M1 — Wayland Handshake** | `wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_shell` over `SCM_RIGHTS`; first live client in nested mode | Planned |
+| **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, keybinds, and window rules | Planned |
+| **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, dynamic workspaces, IPC event subscriptions, and multi-monitor geometry | Planned |
+| **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, and signed Arch `PKGBUILD` | Planned |
+
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone and [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract.
+
+---
+
+## Releases & Binary Verification
+
+Once Milestone 0+ releases are published, pre-built signed & sealed binaries and checksums will be attached directly to **GitHub Releases**. Source code will not be committed to this repository while the core implementation remains private.
