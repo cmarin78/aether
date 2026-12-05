@@ -37,3 +37,9 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Implement `zwlr_layer_shell_v1` (background, bottom, top, and overlay layers with exclusive zones adjusting the strip's usable viewport), `zxdg_decoration_manager_v1` (server-side decorations by default), real clipboard transfer via `wl_data_device`, and `ext-session-lock-v1`.
 - Ship optional, swappable companion shell tools sharing Aether's dark + GPU blur aesthetic: `aether-bar` (layer-shell status bar driven by `aetherctl subscribe`), `aether-launcher` (overlay `.desktop` application launcher), and `aether-lock` (session lock client wired into `aether-session`).
 - Validate full daily-driver workflows inside the GPU-accelerated Arch Linux VM with live screenshots and updated Arch `PKGBUILD` (`0.7.0`).
+
+### Milestone 7 — Zero-Copy GPU Clients (DMA-BUF), Screencopy & XWayland
+- Implement `zwp_linux_dmabuf_v1` with zero-copy `EGLImage` GPU texture import (supporting explicit format/modifier negotiation and graceful SHM fallback) so GPU-accelerated Wayland apps (browsers, terminals, video, games) composite at 60–240 Hz without CPU buffer copies.
+- Implement `zwlr_screencopy_manager_v1` for native full-output and region screenshots/recording (compatible with `grim` and portal-based screen sharing).
+- Add optional on-demand XWayland integration (`[xwayland] enabled = true/false`, lazy-spawned `Xwayland -rootless` with X11 WM bridge into the scrollable strip and clipboard sync) for legacy X11 applications.
+- Validate real GPU clients (`vkcube`/`glmark2`/`foot`/browser), native screencopy, and XWayland apps inside the GPU-accelerated Arch Linux VM (`0.8.0`).
