@@ -8,7 +8,7 @@ license=('custom')
 depends=('glibc' 'libdrm' 'libinput' 'libxkbcommon' 'libx11' 'seatd' 'mesa' 'libglvnd')
 options=('!strip')
 source=("aether-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('c82186389d9263ea1f4548a1d89e9822ee5d0cc1d226d353eb6f8059995a48b5')
+sha256sums=('05d28fc7b6b5fefc26c1f14d07acb655871747e211774320ae13c0920262d975')
 
 package() {
     install -Dm755 "$srcdir/aether" "$pkgdir/usr/bin/aether"

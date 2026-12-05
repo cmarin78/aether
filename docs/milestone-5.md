@@ -57,8 +57,9 @@ $ aetherctl appearance
 When the DRM card exposes GBM and EGL/GLES2, the presentation boundary owns a GPU renderer:
 
 - the compositor frame is uploaded as a texture;
-- the Dual Kawase chain runs three downsampled passes and one linear upscale, entirely on the GPU;
-- every window is drawn with a rounded-corner mask, a border (accent when focused, subtle otherwise) and its opacity over the blurred backdrop;
+- the Dual Kawase chain runs three downsampled passes and one linear upscale over a dark gradient, entirely on the GPU;
+- the blurred gradient is sampled only inside the rounded-corner SDF of a translucent window: the blur never draws outside the window, and the sharp gradient remains outside it;
+- every window is drawn with a rounded-corner mask, a border (accent when focused, subtle otherwise) and its opacity; the dark parts of a terminal reveal more of the blurred backdrop while the text stays crisp;
 - the page-flip event of the DRM backend remains the clock of the frame callbacks.
 
 The CPU keeps the solid path. Headless mode, a machine without acceleration, or a failed EGL context reports:
@@ -82,7 +83,7 @@ Two sibling binaries, installed by the package and completely optional:
 | Binary | Responsibility |
 |---|---|
 | `aether-session` | Exports `WAYLAND_DISPLAY` and `XDG_CURRENT_DESKTOP=Aether`, imports them into the user manager and the bus, runs the autostart file, supervises the compositor, forwards the signals and locks the session with `SIGUSR1`. |
-| `aether-greeter` | The dark login surface. It is a client of the compositor and receives the same rounded corners, border and blur as every window. When it is started by `greetd`, it reads `GREETD_SOCK` and creates the session through the greetd IPC. |
+| `aether-greeter` | The dark login surface. It is a client of the compositor, draws the title, the `Username` and `Password` labels and the `Sign in` button with a native bitmap font, and receives the same rounded corners, border and blur as every window. When it is started by `greetd`, it reads `GREETD_SOCK` and creates the session through the greetd IPC. |
 
 Either one can be replaced: a display manager such as `sddm` or `ly`, `tuigreet` or a script can start `aether --drm` directly. The package installs the session entry:
 
