@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%203-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%204-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -70,12 +70,28 @@ Aether follows a three-tier runtime and verification model:
 | **M1 — Wayland Handshake** | `wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_shell` over `SCM_RIGHTS`; real clients in headless and nested mode | Implemented (private tree) — sealed binaries on the 0.2.0 release |
 | **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, typed configuration, keybinds, and window rules | Implemented (private tree) — sealed binaries on the 0.3.0 release |
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, real `wl_keyboard` / `wl_pointer`, dynamic workspaces, live IPC event subscriptions, and multi-output geometry | Implemented (private tree) — sealed binaries on the 0.4.0 release |
-| **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, and signed Arch `PKGBUILD` | Planned |
+| **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, VT switching, and signed Arch `PKGBUILD` | Implemented (private tree) — sealed binaries on the 0.5.0 release |
 | **M5 — Visual Polish & Session** | Cohesive dark default theme, GPU Dual Kawase blur with CPU fallback, and optional decoupled `aether-session` / `aether-greeter` | Planned |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract and [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract and [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract.
 
 ---
+
+## Install on Arch Linux
+
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.5.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+
+```console
+$ makepkg -si
+```
+
+The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; without an explicit mode it detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
+
+The sealed tarball is verified with:
+
+```console
+$ sha256sum -c SHA256SUMS
+```
 
 ## Releases & Binary Verification
 

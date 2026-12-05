@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Aether
+Comment=Sovereign Wayland tiling and scrollable compositor
+Exec=aether --drm
+Type=Application
+DesktopNames=aether
