@@ -71,6 +71,7 @@ Aether follows a three-tier runtime and verification model:
 | **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, typed configuration, keybinds, and window rules | Implemented (private tree) — sealed binaries on the 0.3.0 release |
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, real `wl_keyboard` / `wl_pointer`, dynamic workspaces, live IPC event subscriptions, and multi-output geometry | Implemented (private tree) — sealed binaries on the 0.4.0 release |
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, and signed Arch `PKGBUILD` | Planned |
+| **M5 — Visual Polish & Session** | Cohesive dark default theme, GPU Dual Kawase blur with CPU fallback, and optional decoupled `aether-session` / `aether-greeter` | Planned |
 
 See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract and [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract.
 

@@ -27,3 +27,8 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Implement atomic modesetting, VSync page-flip, and `libseat` / `systemd-logind` session switching.
 - Validate in QEMU/KVM (`virtio-gpu`) and bare-metal TTY3.
 - Publish signed, sealed Arch Linux release binaries and `PKGBUILD`.
+
+### Milestone 5 — Visual Polish, GPU Blur & Session Experience
+- Add a cohesive dark default aesthetic (`[appearance]` typed config): deep dark surfaces, subtle inactive borders, crisp focused accents, and rounded corners.
+- Implement GPU-accelerated Dual Kawase background blur (`GBM` + `EGL/GLES2` or Vulkan) with automatic fallback to solid/alpha dark rendering when 3D acceleration is unavailable, preserving the `< 2 ms` CPU frame budget.
+- Ship optional, swappable companion session components decoupled from the compositor binary: `aether-session` (lightweight session supervisor for environment sync, portals, autostart, and clean logout/lock) and `aether-greeter` (optional cohesive login greeter compatible with `greetd`, replaceable by `sddm`, `ly`, or custom scripts).
