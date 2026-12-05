@@ -1,6 +1,6 @@
 # Maintainer of the Aether package
 pkgname=aether
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Sovereign Wayland tiling and scrollable compositor for Arch Linux"
 arch=('x86_64')
@@ -8,13 +8,16 @@ license=('custom')
 depends=('glibc' 'libdrm' 'libinput' 'libxkbcommon' 'libx11' 'seatd' 'mesa' 'libglvnd')
 options=('!strip')
 source=("aether-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('05d28fc7b6b5fefc26c1f14d07acb655871747e211774320ae13c0920262d975')
+sha256sums=('34fff7e8227f1d1a27255a6b4061b451f8e641dcd7b55c18777130a434d13ed5')
 
 package() {
     install -Dm755 "$srcdir/aether" "$pkgdir/usr/bin/aether"
     install -Dm755 "$srcdir/aetherctl" "$pkgdir/usr/bin/aetherctl"
     install -Dm755 "$srcdir/aether-session" "$pkgdir/usr/bin/aether-session"
     install -Dm755 "$srcdir/aether-greeter" "$pkgdir/usr/bin/aether-greeter"
+    install -Dm755 "$srcdir/aether-bar" "$pkgdir/usr/bin/aether-bar"
+    install -Dm755 "$srcdir/aether-launcher" "$pkgdir/usr/bin/aether-launcher"
+    install -Dm755 "$srcdir/aether-lock" "$pkgdir/usr/bin/aether-lock"
     install -Dm644 "$srcdir/libaether_hw.so" "$pkgdir/usr/lib/libaether_hw.so"
     install -Dm644 "$srcdir/aether.desktop" \
         "$pkgdir/usr/share/wayland-sessions/aether.desktop"

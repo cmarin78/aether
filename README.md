@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%205-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%206-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -45,7 +45,7 @@ Aether enforces a strict hexagonal boundary between compositor policy and OS/har
 | Layer | Responsibility |
 |---|---|
 | **Compositor Core (Domain)** | Scrollable horizontal column strip + optional BSP split layout engine, spring-damper camera & resize physics, workspace/output state machine, keybind & window-rule engine, typed configuration, and JSON IPC server (`aetherctl`). |
-| **Wayland Protocol Codec** | Core Wayland wire framing (`wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_wm_base` / `xdg_toplevel`, `wl_seat`, `wl_output`) over `AF_UNIX` sockets with `SCM_RIGHTS` file-descriptor passing. |
+| **Wayland Protocol Codec** | Core Wayland wire framing (`wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_wm_base` / `xdg_toplevel`, `wl_seat`, `wl_output`) plus the desktop shell (`zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard and `ext-session-lock-v1`) over `AF_UNIX` sockets with `SCM_RIGHTS` file-descriptor passing. |
 | **Hardware / OS Boundary** | Minimal native FFI layer covering `DRM/KMS` atomic modesetting, `GBM` + `EGL/GLES2` (or Vulkan) compositing, `libinput`, `xkbcommon`, `libseat` / `systemd-logind`, and `mmap` shared-memory pools. |
 
 Read the full breakdown in [docs/architecture.md](docs/architecture.md).
@@ -72,21 +72,21 @@ Aether follows a three-tier runtime and verification model:
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, real `wl_keyboard` / `wl_pointer`, dynamic workspaces, live IPC event subscriptions, and multi-output geometry | Implemented (private tree) — sealed binaries on the 0.4.0 release |
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, VT switching, and signed Arch `PKGBUILD` | Implemented (private tree) — sealed binaries on the 0.5.0 release |
 | **M5 — Visual Polish & Session** | Typed dark appearance, GPU Dual Kawase blur with SHM fallback, and the decoupled `aether-session` / `aether-greeter` | Implemented (private tree) — sealed binaries on the 0.6.0 release |
-| **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Planned |
+| **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Implemented (private tree) — sealed binaries on the 0.7.0 release |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract and [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract.
 
 ---
 
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.6.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.7.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si
 ```
 
-The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/bin/aether-session`, `/usr/bin/aether-greeter`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; the session entry starts `aether-session`, which exports the session environment and supervises the compositor. Without an explicit mode Aether detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
+The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/bin/aether-session`, `/usr/bin/aether-greeter`, `/usr/bin/aether-bar`, `/usr/bin/aether-launcher`, `/usr/bin/aether-lock`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; the session entry starts `aether-session`, which exports the session environment and supervises the compositor. Without an explicit mode Aether detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
 
 The sealed tarball is verified with:
 
@@ -101,6 +101,15 @@ The dark greeter and a live session with two terminals and a client of the proto
 <p align="center">
   <img src="assets/screenshots/greeter.png" alt="Aether dark greeter with the blurred backdrop" width="46%" />
   <img src="assets/screenshots/session-blur.png" alt="Aether session with two terminals and blur" width="52%" />
+</p>
+
+The desktop shell of Milestone 6: the exclusive layer-shell bar, the blurred overlay launcher and the session lock.
+
+<p align="center">
+  <img src="assets/screenshots/desktop-bar-launcher.png" alt="Aether layer-shell bar with two terminals and blur" width="52%" />
+  <img src="assets/screenshots/launcher-overlay.png" alt="Aether overlay launcher filtering applications" width="46%" />
+  <img src="assets/screenshots/lock-screen.png" alt="Aether session lock hiding the session" width="52%" />
+  <img src="assets/screenshots/unlock-restored.png" alt="Aether session restored after unlock" width="46%" />
 </p>
 
 ## Releases & Binary Verification
