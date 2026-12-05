@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%201-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%202-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -67,12 +67,12 @@ Aether follows a three-tier runtime and verification model:
 | Milestone | Focus | Status |
 |---|---|---|
 | **M0 — Bootstrap & IPC** | `aetherctl` JSON IPC over `$XDG_RUNTIME_DIR/aether.sock` (`ping`, `version`) and headless layout engine tests | Implemented (private tree) — sealed binaries on the first release |
-| **M1 — Wayland Handshake** | `wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_shell` over `SCM_RIGHTS`; real clients in headless and nested mode | Implemented (private tree) — sealed binaries on the release |
-| **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, keybinds, and window rules | Planned |
+| **M1 — Wayland Handshake** | `wl_display`, `wl_registry`, `wl_compositor`, `wl_shm`, `xdg_shell` over `SCM_RIGHTS`; real clients in headless and nested mode | Implemented (private tree) — sealed binaries on the 0.2.0 release |
+| **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, typed configuration, keybinds, and window rules | Implemented (private tree) — sealed binaries on the 0.3.0 release |
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, dynamic workspaces, IPC event subscriptions, and multi-monitor geometry | Planned |
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, and signed Arch `PKGBUILD` | Planned |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract and [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract and [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract.
 
 ---
 
