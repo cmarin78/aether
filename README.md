@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%204-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%205-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -71,27 +71,36 @@ Aether follows a three-tier runtime and verification model:
 | **M2 — Scrollable Tiling & Physics** | Infinite horizontal scrollable strip, optional BSP split, spring-damper animations, typed configuration, keybinds, and window rules | Implemented (private tree) — sealed binaries on the 0.3.0 release |
 | **M3 — Input, Workspaces & Outputs** | `libinput` + `xkbcommon` keymaps, real `wl_keyboard` / `wl_pointer`, dynamic workspaces, live IPC event subscriptions, and multi-output geometry | Implemented (private tree) — sealed binaries on the 0.4.0 release |
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, VT switching, and signed Arch `PKGBUILD` | Implemented (private tree) — sealed binaries on the 0.5.0 release |
-| **M5 — Visual Polish & Session** | Cohesive dark default theme, GPU Dual Kawase blur with CPU fallback, and optional decoupled `aether-session` / `aether-greeter` | Planned |
+| **M5 — Visual Polish & Session** | Typed dark appearance, GPU Dual Kawase blur with SHM fallback, and the decoupled `aether-session` / `aether-greeter` | Implemented (private tree) — sealed binaries on the 0.6.0 release |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract and [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract and [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract.
 
 ---
 
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.5.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.6.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si
 ```
 
-The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; without an explicit mode it detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
+The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/bin/aether-session`, `/usr/bin/aether-greeter`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; the session entry starts `aether-session`, which exports the session environment and supervises the compositor. Without an explicit mode Aether detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
 
 The sealed tarball is verified with:
 
 ```console
 $ sha256sum -c SHA256SUMS
 ```
+
+## Screenshots
+
+The dark greeter and a live session with two terminals and a client of the protocol, rendered by the GBM + EGL/GLES2 path with the Dual Kawase blur:
+
+<p align="center">
+  <img src="assets/screenshots/greeter.png" alt="Aether dark greeter with the blurred backdrop" width="46%" />
+  <img src="assets/screenshots/session-blur.png" alt="Aether session with two terminals and blur" width="52%" />
+</p>
 
 ## Releases & Binary Verification
 
