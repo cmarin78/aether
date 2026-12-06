@@ -43,4 +43,10 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Implement `zwlr_screencopy_manager_v1` for native full-output and region screenshots/recording (compatible with `grim` and portal-based screen sharing).
 - Add optional on-demand XWayland integration (`[xwayland] enabled = true/false`, lazy-spawned `Xwayland -rootless` with X11 WM bridge into the scrollable strip and clipboard sync) for legacy X11 applications.
 - Validate real GPU clients (`vkcube`/`glmark2`/`foot`/browser), native screencopy, and XWayland apps inside the GPU-accelerated Arch Linux VM (`0.8.0`).
+
+### Milestone 8 — Native Bar Widgets, Interactive Calendar & Configurable Workspaces
+- Initialize **5 configurable workspaces by default** (`[workspaces] count = 5`), rendered in `aether-bar` as selectable **dots or numbers** (`[bar] workspace_style = "dots" | "numbers"`), showing active, occupied, and empty states and switchable via both **keyboard shortcuts** (`Super+1..5`) and **mouse click** (`wl_pointer` hit-testing in `aether-bar`).
+- Add zero-runtime **native system telemetry widgets** to `aether-bar` reading Linux `/proc` directly: **CPU usage**, **memory usage**, and **network status/throughput** (configurable visibility and refresh interval without touching the compositor's `< 2 ms` frame budget).
+- Add an **interactive calendar popup** triggered by clicking the clock/date in `aether-bar` (rendered on a `zwlr_layer_shell_v1` overlay with Aether's dark + GPU Dual Kawase blur aesthetic, highlighting today, with previous/next month navigation and clean dismiss).
+- Validate interactive pointer clicks, keyboard workspace switching, live system telemetry, and calendar popup rendering inside the GPU-accelerated Arch Linux VM (`0.9.0`).
 - Implemented in the private tree; the `0.8.0` release carries the sealed binaries and the Arch package.
