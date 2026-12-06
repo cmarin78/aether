@@ -9,7 +9,7 @@ depends=('glibc' 'libdrm' 'libinput' 'libxkbcommon' 'libx11' 'libxcomposite' 'se
 optdepends=('xorg-xwayland: X11 applications through XWayland' 'grim: native screencopy captures' 'wl-clipboard: Wayland side of the X11 clipboard bridge' 'xclip: X11 side of the clipboard bridge')
 options=('!strip')
 source=("aether-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('fa9392a93f5d0bfcc5691b2fd8d8e24c7c09de7266f87e6cc84d4bc899913d2b')
+sha256sums=('7e96c29f9a40c673d5e76bc8cf80f5fd3ec5cb91c31ea93364a93fa1560ab844')
 
 package() {
     install -Dm755 "$srcdir/aether" "$pkgdir/usr/bin/aether"
