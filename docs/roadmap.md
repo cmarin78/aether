@@ -49,6 +49,11 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Add zero-runtime **native system telemetry widgets** to `aether-bar` reading Linux `/proc` directly: **CPU usage**, **memory usage**, and **network status/throughput** (configurable visibility and refresh interval without touching the compositor's `< 2 ms` frame budget).
 - Add an **interactive calendar popup** triggered by clicking the clock/date in `aether-bar` (rendered on a `zwlr_layer_shell_v1` overlay with Aether's dark + GPU Dual Kawase blur aesthetic, highlighting today, with previous/next month navigation and clean dismiss).
 - Validate interactive pointer clicks, keyboard workspace switching, live system telemetry, and calendar popup rendering inside the GPU-accelerated Arch Linux VM (`0.9.0`).
+
+### Milestone 9 — Hyprland-Familiar Keybinds & Interactive Help Cheatsheet
+- Adopt conflict-free, **Hyprland-familiar default keybindings** (fully overridable via `[keybind]`): terminal (`Super+Return` / `Super+Q`), close focused window (`Super+C` via real `xdg_toplevel.close` / `WM_DELETE_WINDOW`), launcher (`Super+R` / `Super+D`), session exit (`Super+M`), lock (`Super+Alt+L`), directional focus (`Super+H/J/K/L` and `Super+Arrows`), move (`Super+Shift+H/J/K/L` and `Super+Shift+Arrows`), split (`Super+V`), full-width toggle (`Super+F`), workspace switching (`Super+1..5` and `Super+Shift+1..5`), config reload (`Super+Shift+R`), and help toggle (`Super+/` / `Super+F1`).
+- Add a **live keybind help overlay** triggered via keyboard (`Super+/` / `Super+F1`) or a dedicated clickable **`?` button in `aether-bar`**, reading active bindings live from the compositor via IPC (`aetherctl keybinds`) so custom overrides always stay in sync, rendered with Aether's dark + GPU Dual Kawase blur aesthetic.
+- Validate real keybind actions (`close`, `exec`, help toggle via keyboard and bar click) inside the GPU-accelerated Arch Linux VM with live screenshots (`1.0.0`).
 - Implemented in the private tree; the `0.8.0` release carries the sealed binaries and the Arch package.
 
 ### Milestone 8 — Native Bar Widgets, Interactive Calendar & Configurable Workspaces
