@@ -75,15 +75,30 @@ Aether follows a three-tier runtime and verification model:
 | **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Implemented (private tree) — sealed binaries on the 0.7.0 release |
 | **M7 — DMA-BUF, Screencopy & XWayland** | `zwp_linux_dmabuf_v1` zero-copy GPU client import, `zwlr_screencopy_manager_v1` native capture, and optional on-demand XWayland bridge | Implemented (private tree) — sealed binaries on the 0.8.0 release |
 | **M8 — Native Bar, Calendar & Workspaces** | Five configurable workspaces, `aether-bar` workspace clicks, `/proc` telemetry, typed `[bar]` controls and an interactive overlay calendar | Implemented (private tree) — sealed binaries on the 0.9.0 release |
-| **M9 — Hyprland Keybinds & Live Cheatsheet** | Collision-free Hyprland-style defaults, native `exec` / `close` / `exit` / `help` actions, and a live overlay cheatsheet generated from `aetherctl keybinds` | Implemented (private tree) — sealed binaries on the 1.0.0 release |
+| **M9 — Hyprland Keybinds & Live Cheatsheet** | Collision-free Hyprland-style defaults, native `exec` / `close` / `exit` / `help` actions, and a live overlay cheatsheet generated from `aetherctl keybinds` | Implemented (private tree) — sealed binaries on the 1.0.1 release |
 
 See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract, and [docs/milestone-7.md](docs/milestone-7.md) for the Milestone 7 contract and [docs/milestone-8.md](docs/milestone-8.md) for the Milestone 8 contract, and [docs/milestone-9.md](docs/milestone-9.md) for the Milestone 9 contract.
 
 ---
 
+## Live Usability Hotfix 1.0.1
+
+The 1.0.1 package fixes the defects found in the first live session:
+`wl_keyboard.key` carries the pure evdev code (`KEY_A = 30`,
+`KEY_ENTER = 28`), the layout falls back to `XKB_DEFAULT_LAYOUT`,
+`aether-session` starts and supervises `aether-bar` by default
+(`--no-bar` / `AETHER_NO_BAR=1` opt out), the pointer arrow is drawn on
+the DRM/GLES2 and shm paths, and the compositor reaps finished children
+so no `defunct` processes remain. The Arch guest verification wrote
+`AETHER_KEY_OK` from a real `foot` terminal with injected keyboard
+events, opened and closed the help overlay with `Super+/` and `Esc`, and
+confirmed the cursor in a live `grim` capture.
+
+---
+
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `1.0.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `1.0.1` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si

@@ -1,6 +1,6 @@
 # Milestone 9 — Hyprland-Familiar Keybinds & Interactive Help Cheatsheet
 
-Aether 1.0.0 completes the daily-driver keyboard surface. The defaults
+Aether 1.0.1 completes the daily-driver keyboard surface. The defaults
 follow the familiar Hyprland conventions, every binding remains a normal
 `[keybind]` entry, and the bar opens a live cheatsheet that is generated
 from the compositor's current binding table.
@@ -67,7 +67,7 @@ time; `PgUp`/`PgDn` move between pages.
 | Help input | Bar `?` click opens; `Esc` closes; `Super+/` reopens |
 | Dynamic table | The cheatsheet is built from `aetherctl keybinds`; the override test replaces the table and the bar rereads it |
 | Bar button | `?` visible in the top bar with the accent palette |
-| Package | `makepkg -Cf`, `pacman -U`, `sha256sum -c SHA256SUMS` and installed hashes |
+| Package | `makepkg -Cf`, `pacman -U`, `sha256sum -c SHA256SUMS` and installed hashes (1.0.1) |
 | GPU | `renderer:"gles2"`, `blur_active:true` on `aether-arch` virgl |
 
 | Frame | Path |
@@ -75,7 +75,32 @@ time; `PgUp`/`PgDn` move between pages.
 | The 1.0 desktop with the `?` button, workspace indicators, telemetry and a real terminal | `assets/screenshots/desktop-1.0.png` |
 | The live cheatsheet in the centered overlay above the terminal | `assets/screenshots/keybind-help-overlay.png` |
 
-## 4. State Of The Road
+## 4. Live Usability Hotfix (1.0.1)
+
+The first live session with 1.0.0 exposed four daily-driver defects. The
+1.0.1 package fixes them without changing the public protocol:
+
+| Area | Fix |
+|---|---|
+| Keyboard | `wl_keyboard.key` now carries the pure evdev code that `libinput` reports (`KEY_A = 30`, `KEY_ENTER = 28`). The extra `- 8` was removed; the client adds the eight of `xkbcommon` itself. The `[input] layout` key still wins, and `XKB_DEFAULT_LAYOUT` supplies the layout when the configuration does not set one. |
+| Session bar | `aether-session` starts `aether-bar` automatically once both the Wayland display and the IPC socket are live, and supervises it as a child. `--no-bar` and `AETHER_NO_BAR=1` keep the slot free for a replacement such as `waybar`. Stale runtime sockets are removed before the new compositor binds. |
+| Pointer | A crisp white arrow with the dark `#101018` border is painted into the CPU framebuffer and again after the GLES2 windows, so it is visible on the DRM scanout, the shm path and above DMA-BUF clients. Both relative and absolute `libinput` motion repaint it live. |
+| Children | The compositor reaps finished children at the loop boundary, and frame callbacks, pools, buffers and `wl_callback` objects leave the client tables when they end. Closing a terminal leaves no `defunct` process behind. |
+
+### Live verification on the Arch guest
+
+| Check | Result |
+|---|---|
+| Suite | 19 test files, 0 failed; frame-budget assertions under 2 ms |
+| Key wire unit test | `wl_keyboard.key` sends `KEY_A = 30` and `KEY_ENTER = 28` with no offset |
+| Bar | `aether-session` alone brings up the bar with five workspaces, CPU/MEM/NET widgets, clock and `?` |
+| Real keyboard | `Super+Return` opens `foot`; injected keys write `/tmp/keycheck.txt` with exactly `AETHER_KEY_OK` |
+| Help | `Super+/` opens the overlay and `Esc` closes it (`help status` 1 then 0) |
+| Pointer | The arrow is visible in `grim` captures at the live pointer position and moves with relative and absolute events |
+| Children | `Super+C` closes `foot`; zero `defunct` processes remain |
+| Package | `makepkg -Cf`, `pacman -U` and installed hashes identical to the release `SHA256SUMS` |
+
+## 5. State Of The Road
 
 | Area | State |
 |---|---|
@@ -85,5 +110,5 @@ time; `PgUp`/`PgDn` move between pages.
 | X11 `WM_DELETE_WINDOW` close bridge through the XWM | Implemented (private tree). |
 | Bar `?` button and overlay cheatsheet | Implemented (private tree). |
 | Dynamic `aetherctl keybinds` table and pagination | Implemented (private tree). |
-| Live GPU verification and 1.0.0 package | Implemented (private tree). |
+| Live GPU verification and 1.0.1 package | Implemented (private tree). |
 | Scrollable help wheel and custom cheatsheet grouping | Later milestones. |
