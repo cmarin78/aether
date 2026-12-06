@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%208-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-1.0%20%2F%20Milestone%209-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -75,15 +75,15 @@ Aether follows a three-tier runtime and verification model:
 | **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Implemented (private tree) — sealed binaries on the 0.7.0 release |
 | **M7 — DMA-BUF, Screencopy & XWayland** | `zwp_linux_dmabuf_v1` zero-copy GPU client import, `zwlr_screencopy_manager_v1` native capture, and optional on-demand XWayland bridge | Implemented (private tree) — sealed binaries on the 0.8.0 release |
 | **M8 — Native Bar, Calendar & Workspaces** | Five configurable workspaces, `aether-bar` workspace clicks, `/proc` telemetry, typed `[bar]` controls and an interactive overlay calendar | Implemented (private tree) — sealed binaries on the 0.9.0 release |
-| **M9 — Hyprland-Familiar Keybinds & Live Help** | Conflict-free Hyprland-style defaults (`exec`, `close`, focus/move/split/workspaces), plus a live keybind cheatsheet overlay via `Super+/` or `aether-bar` `?` button | Planned |
+| **M9 — Hyprland Keybinds & Live Cheatsheet** | Collision-free Hyprland-style defaults, native `exec` / `close` / `exit` / `help` actions, and a live overlay cheatsheet generated from `aetherctl keybinds` | Implemented (private tree) — sealed binaries on the 1.0.0 release |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract, and [docs/milestone-7.md](docs/milestone-7.md) for the Milestone 7 contract and [docs/milestone-8.md](docs/milestone-8.md) for the Milestone 8 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract, and [docs/milestone-7.md](docs/milestone-7.md) for the Milestone 7 contract and [docs/milestone-8.md](docs/milestone-8.md) for the Milestone 8 contract, and [docs/milestone-9.md](docs/milestone-9.md) for the Milestone 9 contract.
 
 ---
 
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.9.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `1.0.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si
@@ -122,6 +122,15 @@ The native bar and interactive calendar of Milestone 8, captured from the instal
 </p>
 <p align="center">
   <img src="assets/screenshots/calendar-popup.png" alt="Aether monthly calendar in the overlay layer" width="72%" />
+</p>
+
+The 1.0 daily desktop and the live keyboard cheatsheet, captured from the installed package on the GPU-accelerated Arch Linux guest:
+
+<p align="center">
+  <img src="assets/screenshots/desktop-1.0.png" alt="Aether 1.0 desktop with the help button, workspaces and telemetry" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/keybind-help-overlay.png" alt="Aether live keyboard cheatsheet in the overlay layer" width="82%" />
 </p>
 
 <p align="center">

@@ -63,3 +63,10 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Add an overlay monthly calendar on the clock with month navigation, today highlight and clean dismissal.
 - Verify the desktop shell and the calendar on the GPU-accelerated Arch Linux guest; seal `0.9.0`.
 - Implemented in the private tree; the `0.9.0` release carries the sealed binaries and the Arch package.
+
+### Milestone 9 — Hyprland-Familiar Keybinds & Interactive Help
+- Ship collision-free Hyprland-style defaults for applications, session, focus, move, split, resize and workspaces.
+- Implement native `exec`, `close`, `exit` and `help` actions with IPC equivalents.
+- Add a live cheatsheet in the overlay layer, opened from the bar `?` button or `Super+/`, generated from the current `[keybind]` table.
+- Validate the full desktop in the GPU-accelerated Arch Linux guest; seal `1.0.0`.
+- Implemented in the private tree; the `1.0.0` release carries the sealed binaries and the Arch package.

@@ -1,6 +1,6 @@
 # Maintainer of the Aether package
 pkgname=aether
-pkgver=0.9.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Sovereign Wayland tiling and scrollable compositor for Arch Linux"
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('glibc' 'libdrm' 'libinput' 'libxkbcommon' 'libx11' 'libxcomposite' 'se
 optdepends=('xorg-xwayland: X11 applications through XWayland' 'grim: native screencopy captures' 'wl-clipboard: Wayland side of the X11 clipboard bridge' 'xclip: X11 side of the clipboard bridge')
 options=('!strip')
 source=("aether-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('f9bca170ecce40d36332ab46d4ef6fd468ad2d8bf0168c4a741d70e043fc67f4')
+sha256sums=('ad0b98f7314d74efe79850c45e0427e7e1ed3bd06ac07d0f9bc921d44f9091cb')
 
 package() {
     install -Dm755 "$srcdir/aether" "$pkgdir/usr/bin/aether"
