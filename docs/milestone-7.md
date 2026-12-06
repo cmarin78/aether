@@ -9,7 +9,9 @@ through XWayland as another column of the scrollable strip.
 ## 1. Contract
 
 - `zwp_linux_dmabuf_v1` version 3 is advertised with `ARGB8888` and
-  `XRGB8888` and the modifiers of the real EGL/GBM device. Buffers arrive
+  `XRGB8888`; the modifier list is queried from the real EGL/GBM device
+  (`eglQueryDmaBufModifiersEXT`) and the linear modifier remains the
+  safe fallback when no renderer is active. Buffers arrive
   through `SCM_RIGHTS`, are imported with
   `eglCreateImageKHR(EGL_LINUX_DMA_BUF_EXT)` and are sampled through
   `glEGLImageTargetTexture2DOES`. The SDF corners, the border and the Dual
@@ -17,7 +19,9 @@ through XWayland as another column of the scrollable strip.
 - `zwlr_screencopy_manager_v1` implements `capture_output` and
   `capture_output_region`, writes the composited frame into the `wl_shm`
   buffer of the client and emits `buffer`, `flags`, and `ready` or
-  `failed`. The renderer can be `gles2` or `shm`.
+  `failed`. With the overlay flag the software cursor is painted into the
+  captured frame and `flags` reports it. The renderer can be `gles2` or
+  `shm`.
 - `[xwayland] enabled` is a typed boolean, enabled by default. The
   compositor starts `Xwayland -rootless` on demand, exports `DISPLAY=:N`,
   and runs the small `aether-xwm` bridge that redirects X11 windows and
@@ -77,10 +81,10 @@ client.
 
 | Check | Result |
 |---|---|
-| Zero-copy import | `dmabuf_imports` reaches 22 in the live GPU run; `renderer:"gles2"`, `blur_active:true`. |
+| Zero-copy import | `dmabuf_imports` reaches 57 in the final GPU run; `renderer:"gles2"`, `blur_active:true`. |
 | Native screencopy | Full-output and region PNGs produced by `grim` on the installed package. |
 | X11 client | Real `xeyes` through XWayland, focused as a strip column with the accent border. |
-| X11 manager | `Xwayland -rootless` and `aether-xwm` started by the compositor; the X11 surface is redirected and mapped. |
+| X11 manager | `Xwayland -rootless` and `aether-xwm` started by the compositor; the X11 surface is redirected, mapped, focused and removed from the strip when the client closes. |
 | Package | `makepkg -Cf`, `pacman -U`, `sha256sum -c SHA256SUMS`; installed hashes equal the release hashes. |
 | Suite | 15 test files, 0 failed. |
 
@@ -93,12 +97,12 @@ client.
 
 | Area | State |
 |---|---|
-| `zwp_linux_dmabuf_v1` formats, descriptors and EGL import | Implemented (private tree). |
+| `zwp_linux_dmabuf_v1` formats, device modifiers, descriptors and EGL import | Implemented (private tree). |
 | `wl_shm` fallback and renderer reporting | Implemented (private tree). |
-| `zwlr_screencopy_manager_v1` output and region | Implemented (private tree). |
+| `zwlr_screencopy_manager_v1` output, region and cursor-overlay flag | Implemented (private tree). |
 | `grim` capture on the real GPU output | Implemented (private tree). |
 | Lazy XWayland, `DISPLAY`, XWM bridge and strip mapping | Implemented (private tree). |
 | X11 clipboard bridge | Implemented (private tree; optional `wl-clipboard`/`xclip`). |
 | Arch package with `aether-xwm` and the XWayland optional dependency | Implemented (private tree). |
 | Hardware virtio-gpu verification and live captures | Implemented (private tree). |
-| Screencopy cursor/overlay, X11 DnD and the full X11 ICCCM set | Later milestones. |
+| X11 DnD and the full X11 ICCCM set | Later milestones. |
