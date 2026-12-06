@@ -16,7 +16,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Arch%20Linux%20%7C%20Wayland-1793D1?style=flat-square&logo=archlinux&logoColor=white" />
   <img alt="Refresh Rate" src="https://img.shields.io/badge/target-60%E2%80%93240%20Hz%20(%3C2ms%20CPU)-38BDF8?style=flat-square" />
   <img alt="Distribution" src="https://img.shields.io/badge/distribution-Docs%20%26%20Signed%20Binaries-6366F1?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%206-0F172A?style=flat-square" />
+  <img alt="Status" src="https://img.shields.io/badge/status-Pre--Alpha%20%2F%20Milestone%207-0F172A?style=flat-square" />
 </p>
 
 ---
@@ -73,21 +73,21 @@ Aether follows a three-tier runtime and verification model:
 | **M4 — Bare-Metal Arch DRM/KMS** | Atomic modesetting, VSync page-flip, `libseat`/`logind` session switching, VT switching, and signed Arch `PKGBUILD` | Implemented (private tree) — sealed binaries on the 0.5.0 release |
 | **M5 — Visual Polish & Session** | Typed dark appearance, GPU Dual Kawase blur with SHM fallback, and the decoupled `aether-session` / `aether-greeter` | Implemented (private tree) — sealed binaries on the 0.6.0 release |
 | **M6 — Desktop Shell & Daily-Driver UX** | `zwlr_layer_shell_v1`, `zxdg_decoration_manager_v1`, clipboard, `ext-session-lock-v1`, and optional `aether-bar` / `aether-launcher` / `aether-lock` | Implemented (private tree) — sealed binaries on the 0.7.0 release |
-| **M7 — DMA-BUF, Screencopy & XWayland** | `zwp_linux_dmabuf_v1` zero-copy GPU client import, `zwlr_screencopy_manager_v1` native capture, and optional on-demand XWayland bridge | Planned |
+| **M7 — DMA-BUF, Screencopy & XWayland** | `zwp_linux_dmabuf_v1` zero-copy GPU client import, `zwlr_screencopy_manager_v1` native capture, and optional on-demand XWayland bridge | Implemented (private tree) — sealed binaries on the 0.8.0 release |
 
-See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract.
+See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract, and [docs/milestone-7.md](docs/milestone-7.md) for the Milestone 7 contract.
 
 ---
 
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.7.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `0.8.0` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si
 ```
 
-The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/bin/aether-session`, `/usr/bin/aether-greeter`, `/usr/bin/aether-bar`, `/usr/bin/aether-launcher`, `/usr/bin/aether-lock`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; the session entry starts `aether-session`, which exports the session environment and supervises the compositor. Without an explicit mode Aether detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing.
+The package installs `/usr/bin/aether`, `/usr/bin/aetherctl`, `/usr/bin/aether-session`, `/usr/bin/aether-xwm`, `/usr/bin/aether-greeter`, `/usr/bin/aether-bar`, `/usr/bin/aether-launcher`, `/usr/bin/aether-lock`, `/usr/lib/libaether_hw.so` and the Wayland session entry `/usr/share/wayland-sessions/aether.desktop`. The compositor starts on a TTY with `aether --drm`; the session entry starts `aether-session`, which exports the session environment and supervises the compositor. Without an explicit mode Aether detects the TTY and starts the DRM backend. The headless and nested modes remain available for testing. XWayland support is optional (`xorg-xwayland`); native screencopy capture is compatible with `grim`.
 
 The sealed tarball is verified with:
 
@@ -105,6 +105,13 @@ The dark greeter and a live session with two terminals and a client of the proto
 </p>
 
 The desktop shell of Milestone 6: the exclusive layer-shell bar, the blurred overlay launcher and the session lock.
+
+The zero-copy path and the XWayland bridge of Milestone 7, captured with the installed package on the GPU-accelerated Arch Linux guest:
+
+<p align="center">
+  <img src="assets/screenshots/dmabuf-gpu-client.png" alt="Aether with a zero-copy DMA-BUF client and a real terminal" width="52%" />
+  <img src="assets/screenshots/xwayland-and-screencopy.png" alt="Aether with a real X11 client and native screencopy" width="46%" />
+</p>
 
 <p align="center">
   <img src="assets/screenshots/desktop-bar-launcher.png" alt="Aether layer-shell bar with two terminals and blur" width="52%" />

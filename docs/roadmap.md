@@ -43,3 +43,4 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Implement `zwlr_screencopy_manager_v1` for native full-output and region screenshots/recording (compatible with `grim` and portal-based screen sharing).
 - Add optional on-demand XWayland integration (`[xwayland] enabled = true/false`, lazy-spawned `Xwayland -rootless` with X11 WM bridge into the scrollable strip and clipboard sync) for legacy X11 applications.
 - Validate real GPU clients (`vkcube`/`glmark2`/`foot`/browser), native screencopy, and XWayland apps inside the GPU-accelerated Arch Linux VM (`0.8.0`).
+- Implemented in the private tree; the `0.8.0` release carries the sealed binaries and the Arch package.
