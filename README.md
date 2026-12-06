@@ -76,6 +76,7 @@ Aether follows a three-tier runtime and verification model:
 | **M7 — DMA-BUF, Screencopy & XWayland** | `zwp_linux_dmabuf_v1` zero-copy GPU client import, `zwlr_screencopy_manager_v1` native capture, and optional on-demand XWayland bridge | Implemented (private tree) — sealed binaries on the 0.8.0 release |
 | **M8 — Native Bar, Calendar & Workspaces** | Five configurable workspaces, `aether-bar` workspace clicks, `/proc` telemetry, typed `[bar]` controls and an interactive overlay calendar | Implemented (private tree) — sealed binaries on the 0.9.0 release |
 | **M9 — Hyprland Keybinds & Live Cheatsheet** | Collision-free Hyprland-style defaults, native `exec` / `close` / `exit` / `help` actions, and a live overlay cheatsheet generated from `aetherctl keybinds` | Implemented (private tree) — sealed binaries on the 1.0.1 release |
+| **M10 — Live Usability Audit** | Ten live scenarios against the installed package, the XKB mask of the modifiers on the wire, reclaimed client tables, and a GPU cursor and capture that match the display | Implemented (private tree) — sealed binaries on the 1.0.2 release |
 
 See [docs/roadmap.md](docs/roadmap.md) for detailed deliverables per milestone, [docs/milestone-0.md](docs/milestone-0.md) for the Milestone 0 contract, [docs/milestone-1.md](docs/milestone-1.md) for the Milestone 1 contract, [docs/milestone-2.md](docs/milestone-2.md) for the Milestone 2 contract, [docs/milestone-3.md](docs/milestone-3.md) for the Milestone 3 contract, [docs/milestone-4.md](docs/milestone-4.md) for the Milestone 4 contract, [docs/milestone-5.md](docs/milestone-5.md) for the Milestone 5 contract and [docs/milestone-6.md](docs/milestone-6.md) for the Milestone 6 contract, and [docs/milestone-7.md](docs/milestone-7.md) for the Milestone 7 contract and [docs/milestone-8.md](docs/milestone-8.md) for the Milestone 8 contract, and [docs/milestone-9.md](docs/milestone-9.md) for the Milestone 9 contract.
 
@@ -96,9 +97,42 @@ confirmed the cursor in a live `grim` capture.
 
 ---
 
+## Live Usability Audit 1.0.2
+
+The 1.0.2 package is the result of a full live audit of the daily-driver
+surface: ten scenarios were run against the **installed package** on a
+real Arch guest, with a real keyboard, a real mouse, real captures of
+the frame and the real `stderr` of every process of the session. The
+audit found and fixed **thirty defects**, and every one of them is
+covered by a regression test or by a scenario of the audit.
+
+The fixes of the round touch the whole surface of the session:
+
+- the **window of X11** reaches the strip: the bridge of the X server
+  drains the queue of the library whole, redirects the windows that
+  arrive and publishes the serial that binds a window to its surface,
+  so the title, the border of the focus and the close of the window
+  reach the right client;
+- the **keys and the clicks of the overlays** reach the client that
+  owns them: the number of a surface is private to its client, and the
+  bar and the launcher can show a surface with the same number;
+- the **clipboard of the session** lives: the keyboard of a client
+  carries the keymap and nothing else, and the identifiers that the
+  compositor creates for a client live in the space of the server, so
+  `wl-copy` and `wl-paste` travel the selection between two clients
+  without dying;
+- the **terminal, the workspaces, the strip, the split, the resize, the
+  launcher, the cheatsheet, the calendar and the lock screen** answer
+  as a person expects, and the core stays under the 2 ms frame budget.
+
+The full table of the defects, with the root cause of each one and its
+regression test, lives in [docs/milestone-10.md](docs/milestone-10.md).
+
+---
+
 ## Install on Arch Linux
 
-The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `1.0.1` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
+The release ships the sealed binaries and `packaging/PKGBUILD`. Download the `1.0.2` tarball and the `PKGBUILD` from the release page, place them in the same directory and build the package:
 
 ```console
 $ makepkg -si

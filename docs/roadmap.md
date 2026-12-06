@@ -70,3 +70,10 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Add a live cheatsheet in the overlay layer, opened from the bar `?` button or `Super+/`, generated from the current `[keybind]` table.
 - Validate the full desktop in the GPU-accelerated Arch Linux guest; seal `1.0.0`.
 - Implemented in the private tree; the `1.0.0` release carries the sealed binaries and the Arch package.
+
+### Milestone 10 — Live Usability Audit
+- Run ten live scenarios against the **installed package** on a real Arch guest: a clean start, a burst of a hundred and thirty keys in a terminal, the five workspaces by keyboard and by mouse, the strip with its split and its resize, the launcher, the cheatsheet, the calendar, the lock screen, a client of X11 with the clipboard, and the inspection of every capture of the frame.
+- Repair every defect at its root: the mask of the modifiers on the wire, the tables of the client that must not grow, the window of X11 that must reach the strip, the owner of the keys of an overlay, the identifiers that the compositor creates for a client, and the frame budget of the core.
+- Cover every defect with a regression test or with a scenario of the audit, and keep the suite green with the frame under 2 ms.
+- Seal the `1.0.2` package with the Arch `PKGBUILD` and the digests of the release.
+- Implemented in the private tree; the `1.0.2` release carries the sealed binaries and the Arch package.
