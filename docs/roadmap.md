@@ -50,3 +50,11 @@ Aether is developed incrementally from pure headless domain logic and IPC up to 
 - Add an **interactive calendar popup** triggered by clicking the clock/date in `aether-bar` (rendered on a `zwlr_layer_shell_v1` overlay with Aether's dark + GPU Dual Kawase blur aesthetic, highlighting today, with previous/next month navigation and clean dismiss).
 - Validate interactive pointer clicks, keyboard workspace switching, live system telemetry, and calendar popup rendering inside the GPU-accelerated Arch Linux VM (`0.9.0`).
 - Implemented in the private tree; the `0.8.0` release carries the sealed binaries and the Arch package.
+
+### Milestone 8 — Native Bar Widgets, Interactive Calendar & Configurable Workspaces
+- Add five configurable workspaces with scalable `Super+N` / `Super+Shift+N` bindings.
+- Make the bar interactive with pointer routing and hit-tested workspace indicators.
+- Read CPU, memory and network from `/proc` in the decoupled bar process, with typed `[bar]` controls and live reload.
+- Add an overlay monthly calendar on the clock with month navigation, today highlight and clean dismissal.
+- Verify the desktop shell and the calendar on the GPU-accelerated Arch Linux guest; seal `0.9.0`.
+- Implemented in the private tree; the `0.9.0` release carries the sealed binaries and the Arch package.
