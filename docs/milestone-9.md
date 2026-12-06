@@ -82,7 +82,8 @@ time; `PgUp`/`PgDn` move between pages.
 | Hyprland-familiar defaults and collision-free table | Implemented (private tree). |
 | `exec`, `close`, `exit` and `help` actions plus IPC | Implemented (private tree). |
 | `aetherctl close` / `aetherctl help` | Implemented (private tree). |
+| X11 `WM_DELETE_WINDOW` close bridge through the XWM | Implemented (private tree). |
 | Bar `?` button and overlay cheatsheet | Implemented (private tree). |
 | Dynamic `aetherctl keybinds` table and pagination | Implemented (private tree). |
 | Live GPU verification and 1.0.0 package | Implemented (private tree). |
-| X11 `WM_DELETE_WINDOW` close bridge, scrollable help wheel and custom cheatsheet grouping | Later milestones. |
+| Scrollable help wheel and custom cheatsheet grouping | Later milestones. |
